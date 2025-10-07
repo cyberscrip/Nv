@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Niva&Co. Jewelry - A Arte Rara das Pedras Preciosas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'cinzel': ['Cinzel', 'serif']
+                    },
+                    colors: {
+                        'luxury-dark': '#0a0a0a',
+                        'luxury-brown': '#2d1810',
+                        'luxury-amber': '#4a3728',
+                        'luxury-gold': '#ffd700',
+                        'luxury-bronze': '#cd7f32',
+                        'warm-beige': '#f5e6d3',
+                        'crystal': '#f0f8ff',
+                        'amethyst': '#9966cc',
+                        'emerald': '#50c878'
+                    },
+                    animation: {
+                        'sparkle': 'sparkle 3s ease-in-out infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'shimmer': 'shimmer 3s ease-in-out infinite'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 20%, #2d1810 50%, #4a3728 80%, #2d1810 100%);
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 215, 0, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(205, 127, 50, 0.10) 0%, transparent 60%),
+                radial-gradient(circle at 50% 50%, rgba(245, 230, 211, 0.05) 0%, transparent 70%),
+                radial-gradient(circle at 75% 25%, rgba(153, 102, 204, 0.08) 0%, transparent 40%);
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        body::after {
+            content: '❋ ✧ ◆ ❈ ✦ ❋ ✧ ◆ ❈ ✦ ❋ ✧ ◆ ❈ ✦ ❋ ✧ ◆ ❈ ✦ ❋ ✧ ◆ ❈ ✦ ❋ ✧ ◆ ❈ ✦';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            color: rgba(255, 215, 0, 0.06);
+            font-size: 1.8rem;
+            letter-spacing: 4rem;
+            line-height: 5rem;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.7;
+            animation: shimmer 8s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.3; transform: scale(1) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.2) rotate(180deg); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-15px) rotate(5deg); }
+            66% { transform: translateY(-8px) rotate(-3deg); }
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 30px rgba(255, 215, 0, 0.4), inset 0 0 20px rgba(255, 215, 0, 0.1); }
+            to { box-shadow: 0 0 50px rgba(255, 215, 0, 0.7), inset 0 0 30px rgba(255, 215, 0, 0.2); }
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.7; }
+        }
+
+        .gem-texture {
+            background: linear-gradient(45deg, 
+                rgba(255, 215, 0, 0.1) 0%, 
+                rgba(205, 127, 50, 0.1) 25%, 
+                rgba(153, 102, 204, 0.1) 50%, 
+                rgba(80, 200, 120, 0.1) 75%, 
+                rgba(255, 215, 0, 0.1) 100%);
+            position: relative;
+        }
+
+        .gem-texture::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.2) 50%, transparent 70%);
+            animation: shine 4s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .luxury-border {
+            border: 3px solid;
+            border-image: linear-gradient(45deg, #ffd700, #cd7f32, #ffd700, #9966cc) 1;
+            position: relative;
+        }
+
+        .luxury-border::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: linear-gradient(45deg, #ffd700, #cd7f32, #ffd700, #9966cc);
+            border-radius: inherit;
+            z-index: -1;
+            opacity: 0.4;
+            filter: blur(2px);
+        }
+
+        .gem-card {
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gem-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(255, 215, 0, 0.3);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            width: 70px;
+            height: 70px;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(45deg, #25d366, #128c7e);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 35px;
+            box-shadow: 0 4px 25px rgba(37, 211, 102, 0.5);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.15);
+            box-shadow: 0 6px 35px rgba(37, 211, 102, 0.8);
+        }
+
+        .hero-gems {
+            position: absolute;
+            opacity: 0.3;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-gems:nth-child(2) { animation-delay: -2s; }
+        .hero-gems:nth-child(3) { animation-delay: -4s; }
+
+        .text-gradient {
+            background: linear-gradient(45deg, #ffd700, #cd7f32, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ffd700, #cd7f32, #ffd700, transparent);
+            margin: 4rem 0;
+        }
+
+        .instagram-gradient {
+            background: linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d, #f56040, #f77737, #fcaf45, #ffdc80);
+        }
+    </style>
+</head>
+<body class="text-white font-serif">
+    <!-- WhatsApp Float Button -->
+    <div class="whatsapp-float" onclick="openWhatsApp()">
+        <span>💬</span>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-black bg-opacity-80 backdrop-blur-md border-b border-luxury-gold">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="text-2xl font-cinzel font-bold text-gradient tracking-wider">
+                    Niva&Co. Jewelry
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="hover:text-luxury-gold transition-colors text-warm-beige">INÍCIO</a>
+                    <a href="#collection" class="hover:text-luxury-gold transition-colors text-warm-beige">COLEÇÕES</a>
+                    <a href="#about" class="hover:text-luxury-gold transition-colors text-warm-beige">SOBRE</a>
+                    <a href="#contact" class="hover:text-luxury-gold transition-colors text-warm-beige">CONTATO</a>
+                </div>
+                <button onclick="openWhatsApp()" class="bg-luxury-gold text-luxury-dark px-4 py-2 rounded-lg font-bold hover:bg-luxury-bronze transition-all duration-300 transform hover:scale-105">
+                    ✨ WhatsApp
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
+        <!-- Floating Gems -->
+        <div class="hero-gems top-20 left-10 text-6xl">💎</div>
+        <div class="hero-gems top-40 right-16 text-5xl">✨</div>
+        <div class="hero-gems bottom-32 left-20 text-4xl">🔮</div>
+        <div class="hero-gems top-60 right-32 text-5xl">💍</div>
+        
+        <div class="text-center z-10 px-6 max-w-4xl">
+            <h1 class="text-3xl md:text-5xl lg:text-6xl font-cinzel font-black text-gradient mb-8 tracking-wider animate-glow">
+                Niva&Co. Jewelry
+            </h1>
+            <h2 class="text-2xl md:text-4xl font-cinzel font-bold text-crystal mb-8 tracking-wide">
+                A arte rara das pedras preciosas
+            </h2>
+            <p class="text-lg md:text-xl text-warm-beige mb-12 max-w-3xl mx-auto leading-relaxed font-serif">
+                Descubra o brilho autêntico das gemas que a natureza esculpiu com perfeição.<br>
+                Cada joia da Niva&Co. é uma história contada em pedra — bruta, lapidada, eterna.
+            </p>
+            
+            <!-- Gem Display -->
+            <div class="flex justify-center space-x-8 mb-16">
+                <div class="w-24 h-24 bg-amethyst rounded-full animate-sparkle flex items-center justify-center text-4xl luxury-border">💜</div>
+                <div class="w-28 h-28 bg-emerald rounded-full animate-float flex items-center justify-center text-5xl luxury-border">💚</div>
+                <div class="w-24 h-24 bg-luxury-gold rounded-full animate-sparkle flex items-center justify-center text-4xl luxury-border">💛</div>
+            </div>
+            
+            <button onclick="openWhatsApp()" class="luxury-border bg-transparent text-luxury-gold px-16 py-5 text-xl font-cinzel font-bold tracking-wider hover:bg-luxury-gold hover:text-luxury-dark transition-all duration-300 transform hover:scale-105">
+                ✨ FALE CONOSCO NO WHATSAPP
+            </button>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="section-divider"></div>
+
+    <!-- Collection Section -->
+    <section id="collection" class="py-20 px-6">
+        <div class="container mx-auto max-w-5xl text-center">
+            <h2 class="text-4xl md:text-6xl font-cinzel font-bold text-gradient mb-8 tracking-wider">
+                Coleção Essencial de Gemas
+            </h2>
+            <p class="text-lg text-warm-beige mb-16 max-w-3xl mx-auto leading-relaxed">
+                Uma curadoria de joias únicas em ametista, quartzo, turmalina, ágata, e outras pedras preciosas e semi-preciosas.<br>
+                Cada peça é moldada à mão, preservando o poder natural de cada cristal.
+            </p>
+            
+            <!-- Gem Types Display -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16">
+                <div class="gem-texture p-6 rounded-lg luxury-border text-center">
+                    <div class="text-5xl mb-4">💜</div>
+                    <h3 class="font-cinzel font-bold text-luxury-gold mb-2">AMETISTA</h3>
+                    <p class="text-warm-beige text-sm">Poder e proteção</p>
+                </div>
+                <div class="gem-texture p-6 rounded-lg luxury-border text-center">
+                    <div class="text-5xl mb-4">🤎</div>
+                    <h3 class="font-cinzel font-bold text-luxury-gold mb-2">QUARTZO</h3>
+                    <p class="text-warm-beige text-sm">Clareza e harmonia</p>
+                </div>
+                <div class="gem-texture p-6 rounded-lg luxury-border text-center">
+                    <div class="text-5xl mb-4">💚</div>
+                    <h3 class="font-cinzel font-bold text-luxury-gold mb-2">TURMALINA</h3>
+                    <p class="text-warm-beige text-sm">Equilíbrio e energia</p>
+                </div>
+                <div class="gem-texture p-6 rounded-lg luxury-border text-center">
+                    <div class="text-5xl mb-4">🖤</div>
+                    <h3 class="font-cinzel font-bold text-luxury-gold mb-2">ÁGATA</h3>
+                    <p class="text-warm-beige text-sm">Força e estabilidade</p>
+                </div>
+            </div>
+
+            <button onclick="openWhatsApp('Gostaria de conhecer a coleção completa de gemas')" class="luxury-border bg-transparent text-luxury-gold px-12 py-4 text-lg font-cinzel font-bold tracking-wider hover:bg-luxury-gold hover:text-luxury-dark transition-all duration-300 transform hover:scale-105">
+                VER COLEÇÃO COMPLETA
+            </button>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="section-divider"></div>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-6 bg-black bg-opacity-30">
+        <div class="container mx-auto max-w-5xl text-center">
+            <h2 class="text-4xl md:text-6xl font-cinzel font-bold text-gradient mb-12 tracking-wider">
+                Elegância que vem da Terra
+            </h2>
+            <div class="flex justify-center mb-8">
+                <div class="w-16 h-1 bg-luxury-gold"></div>
+                <div class="w-8 h-8 bg-luxury-gold rounded-full mx-4 flex items-center justify-center">💎</div>
+                <div class="w-16 h-1 bg-luxury-gold"></div>
+            </div>
+            <p class="text-lg md:text-xl text-warm-beige leading-relaxed mb-12 max-w-4xl mx-auto">
+                Na <span class="text-luxury-gold font-bold">Niva&Co. Jewelry</span>, acreditamos que o luxo verdadeiro é aquele que respeita a natureza.
+                Trabalhamos apenas com gemas autênticas, cuidadosamente selecionadas, unindo o design moderno à pureza dos minerais em sua forma mais bela.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="gem-texture p-6 rounded-lg luxury-border">
+                    <div class="text-4xl mb-4">🌿</div>
+                    <h3 class="text-xl font-cinzel font-bold text-luxury-gold mb-2">SUSTENTABILIDADE</h3>
+                    <p class="text-warm-beige">Mineração responsável e ética em cada gema selecionada</p>
+                </div>
+                <div class="gem-texture p-6 rounded-lg luxury-border">
+                    <div class="text-4xl mb-4">✨</div>
+                    <h3 class="text-xl font-cinzel font-bold text-luxury-gold mb-2">AUTENTICIDADE</h3>
+                    <p class="text-warm-beige">Certificação de origem e qualidade em todas as peças</p>
+                </div>
+                <div class="gem-texture p-6 rounded-lg luxury-border">
+                    <div class="text-4xl mb-4">🎨</div>
+                    <h3 class="text-xl font-cinzel font-bold text-luxury-gold mb-2">ARTESANIA</h3>
+                    <p class="text-warm-beige">Criação manual exclusiva para cada cliente especial</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="section-divider"></div>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-6">
+        <div class="container mx-auto max-w-4xl text-center">
+            <h2 class="text-4xl md:text-6xl font-cinzel font-bold text-gradient mb-12 tracking-wider">
+                Entre em Contato
+            </h2>
+            
+            <div class="mb-12">
+                <button onclick="openWhatsApp()" class="luxury-border bg-transparent text-luxury-gold px-12 py-6 text-xl font-cinzel font-bold tracking-wider hover:bg-luxury-gold hover:text-luxury-dark transition-all duration-300 transform hover:scale-105 mb-8">
+                    💬 FALAR COM UM ESPECIALISTA
+                </button>
+            </div>
+            
+            <div class="gem-texture p-8 rounded-lg luxury-border max-w-2xl mx-auto">
+                <p class="text-warm-beige mb-6 text-lg">
+                    Acompanhe as novidades e bastidores da criação das nossas peças no Instagram:
+                </p>
+                <a href="https://instagram.com/niva.co.finejelwelry" target="_blank" class="inline-flex items-center space-x-3 instagram-gradient text-white px-8 py-4 rounded-lg font-bold text-lg hover:scale-105 transition-all duration-300">
+                    <span>📸</span>
+                    <span>@Niva.co.finejelwelry</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black bg-opacity-80 py-12 px-6 border-t border-luxury-gold mt-16">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-8">
+                <h3 class="text-3xl font-cinzel font-bold text-gradient mb-6">Niva&Co. Jewelry</h3>
+                <div class="flex justify-center space-x-8 mb-8 flex-wrap">
+                    <a href="#home" class="hover:text-luxury-gold transition-colors text-warm-beige mb-2">INÍCIO</a>
+                    <a href="#collection" class="hover:text-luxury-gold transition-colors text-warm-beige mb-2">COLEÇÕES</a>
+                    <a href="#about" class="hover:text-luxury-gold transition-colors text-warm-beige mb-2">SOBRE</a>
+                    <a href="#contact" class="hover:text-luxury-gold transition-colors text-warm-beige mb-2">CONTATO</a>
+                    <a href="https://instagram.com/niva.co.finejelwelry" target="_blank" class="hover:text-luxury-gold transition-colors text-warm-beige mb-2">INSTAGRAM</a>
+                </div>
+            </div>
+            
+            <div class="section-divider my-8"></div>
+            
+            <div class="text-center text-gray-400">
+                <p class="mb-4">&copy; 2025 Niva&Co. Jewelry — Todos os direitos reservados.</p>
+                <p class="text-warm-beige">Pedras Preciosas Autênticas • Design Artesanal • Elegância Natural</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dark mode detection
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+
+        // WhatsApp functions
+        function openWhatsApp(customMessage = '') {
+            const phone = "5527997925365";
+            const defaultMessage = "Olá! Tenho interesse nas joias da Niva&Co. Jewelry. Gostaria de saber mais informações.";
+            const message = customMessage || defaultMessage;
+            const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to navigation
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('bg-opacity-95');
+            } else {
+                nav.classList.remove('bg-opacity-95');
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe gem cards for scroll animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const gemCards = document.querySelectorAll('.gem-card');
+            gemCards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+        });
+
+        // Add sparkle effect on hover for gem elements
+        document.querySelectorAll('.luxury-border').forEach(element => {
+            element.addEventListener('mouseenter', function() {
+                this.style.filter = 'brightness(1.2) saturate(1.3)';
+            });
+            
+            element.addEventListener('mouseleave', function() {
+                this.style.filter = 'brightness(1) saturate(1)';
+            });
+        });
+    </script>
+</body>
+</html>
